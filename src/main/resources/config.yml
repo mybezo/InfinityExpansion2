@@ -352,7 +352,8 @@ infinity-gear:
 # The speed of the machines is set by the Slimefun fork, in plugins/Slimefun/machine-speed.yml or with
 # /sf tick speed <machine id> <multiplier> (1 = the times above, 2 = twice as fast). The energy per tick follows
 # the speed, so the energy per product stays the same. It applies to the quarries, the stoneworks, the growing
-# machines, the hopper machines (freezer, ingot former, ...), the material generators and the plus machines.
+# machines, the hopper machines (freezer, ingot former, ...), the material generators, the plus machines,
+# the void harvesters, the singularity constructor and the mob simulation chambers.
 #
 # Other machines already have their own time settings in plugins/Slimefun/Items.yml
 # ("tick-rate", "output-interval", "total-progress", reactor durations), counted in Slimefun ticks (0.5 seconds each).

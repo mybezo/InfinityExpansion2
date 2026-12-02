@@ -42,6 +42,9 @@ class SingularityConstructor(
 
     override val wikiUrl = "machines/singularity-constructor"
 
+    // the speed shortens the time between two process calls: ingredients are used and progress is added faster
+    override val supportsSpeed: Boolean get() = true
+
     override fun onBreak(e: BlockBreakEvent, menu: BlockMenu) {
         super.onBreak(e, menu)
         val l = menu.location

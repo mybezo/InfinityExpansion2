@@ -88,8 +88,8 @@ abstract class AbstractTickingMachine(
      * The energy of one process call with the speed: faster machines take more energy per call,
      * so the energy of one output stays the same.
      */
-    private fun speedEnergy(energy: Int): Int =
-        if (supportsSpeed) SpeedHook.scaleEnergy(speedId, energy, 0) else energy
+    protected fun speedEnergy(energy: Int, capacity: Int = 0): Int =
+        if (supportsSpeed) SpeedHook.scaleEnergy(speedId, energy, capacity) else energy
 
     override fun getCustomTickRate(): Int =
         (timeSource as? AbstractTickingMachine)?.getCustomTickRate() ?: tickRateSetting.value

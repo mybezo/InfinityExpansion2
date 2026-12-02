@@ -35,6 +35,9 @@ class VoidHarvester(
 
     override val wikiUrl = "machines/void-harvester"
 
+    // the speed shortens the time between two process calls, each call adds the progress of the harvester
+    override val supportsSpeed: Boolean get() = true
+
     private val totalProgressSetting = IntRangeSetting(this, "total-progress", 1, 1024, 1_000_000_000)
 
     init {

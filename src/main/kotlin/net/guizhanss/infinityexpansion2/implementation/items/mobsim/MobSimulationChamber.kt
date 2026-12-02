@@ -44,6 +44,11 @@ class MobSimulationChamber(
 
     override val wikiUrl = "mob-simulation/chamber"
 
+    override val supportsSpeed: Boolean get() = true
+
+    // the speed shortens the interval between outputs, not the time between process calls
+    override val speedByRate: Boolean get() = false
+
     private val energyCapacitySetting =
         IntRangeSetting(
             this,
@@ -119,9 +124,13 @@ class MobSimulationChamber(
         } else {
             getEnergyConsumptionPerTick().toLong()
         }
-        val energy = (baseEnergy + props.energy.toLong() * amount)
-            .coerceAtMost(Int.MAX_VALUE.toLong())
-            .toInt()
+        // the energy follows the speed (machine-speed.yml), so the energy of one output stays the same
+        val energy = speedEnergy(
+            (baseEnergy + props.energy.toLong() * amount)
+                .coerceAtMost(Int.MAX_VALUE.toLong())
+                .toInt(),
+            capacity
+        )
 
         if (getCharge(menu.location) < energy) {
             menu.setStatus { GuiItems.noPower(energy, getCharge(menu.location), capacity) }
@@ -134,7 +143,7 @@ class MobSimulationChamber(
         menu.setEnergyConsumption(energy)
         menu.replaceExistingItem(XP_SLOT, GuiItems.experience(currentXp))
 
-        if (tickCount % (InfinityExpansion2.configService.mobSimInterval.value * getCustomTickRate()) == 0) {
+        if (tickCount % (speedOperations(InfinityExpansion2.configService.mobSimInterval.value) * getCustomTickRate()) == 0) {
             val xp = floor(
                 props.experience * InfinityExpansion2.configService.mobSimExpMultiplier.value *
                     (if (multiplier > 1) amount else 1)
