@@ -51,8 +51,13 @@ class GeoQuarry(
         return true
     }
 
+    override val supportsSpeed: Boolean get() = true
+
+    // the speed shortens the interval between outputs, not the time between process calls
+    override val speedByRate: Boolean get() = false
+
     private fun shouldProduce() =
-        tickCount % (getCustomTickRate() * outputInterval) == 0
+        tickCount % (getCustomTickRate() * speedOperations(outputInterval)) == 0
 
     private fun produce(menu: BlockMenu): ItemStack? {
         val biome = menu.location.block.biome

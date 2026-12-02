@@ -24,6 +24,8 @@ open class MaterialGenerator(
     itemGroup, itemStack, recipeType, recipe, MenuLayout.Companion.OUTPUT_ONLY_ONE_ROW, energyPerTick
 ), InformationalRecipeDisplayItem {
 
+    override val supportsSpeed: Boolean get() = true
+
     override fun process(b: Block, menu: BlockMenu): Boolean {
         val output = material.toItem(speed)
         if (!menu.fits(output, *outputSlots)) {

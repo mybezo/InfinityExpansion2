@@ -80,8 +80,13 @@ class Quarry(
         return true
     }
 
+    override val supportsSpeed: Boolean get() = true
+
+    // the speed shortens the interval between outputs, not the time between process calls
+    override val speedByRate: Boolean get() = false
+
     private fun shouldProduce() =
-        tickCount % (getCustomTickRate() * outputOperations) == 0
+        tickCount % (getCustomTickRate() * speedOperations(outputOperations)) == 0
 
     /**
      * The amount of operations between outputs, from machine-time in config.yml.

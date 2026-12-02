@@ -31,6 +31,8 @@ open class HopperMachine(
 ) : AbstractTickingMachine(itemGroup, itemStack, recipeType, recipe, MenuLayout.Companion.HOPPER, energyPerTick),
     InformationalRecipeDisplayItem {
 
+    override val supportsSpeed: Boolean get() = true
+
     private val _recipes: MutableRecipes = mutableMapOf()
 
     val recipes: Recipes get() = _recipes

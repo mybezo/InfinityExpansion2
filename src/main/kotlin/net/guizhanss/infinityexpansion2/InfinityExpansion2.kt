@@ -1,5 +1,6 @@
 package net.guizhanss.infinityexpansion2
 
+import net.guizhanss.infinityexpansion2.utils.SpeedHook
 import io.github.thebusybiscuit.slimefun4.libraries.dough.updater.BlobBuildUpdater
 import io.papermc.lib.PaperLib
 import net.byteflux.libby.Library
@@ -97,6 +98,9 @@ class InfinityExpansion2 : AbstractAddon(
         // item setup
         IEItems
         CompressedMachineSetup
+
+        // machine speed (machine-speed.yml of the Slimefun fork)
+        SpeedHook.registerMachines()
 
         // researches setup
         if (configService.enableResearches.value) {

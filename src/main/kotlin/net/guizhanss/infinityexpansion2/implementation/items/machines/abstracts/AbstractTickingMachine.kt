@@ -17,6 +17,7 @@ import net.guizhanss.infinityexpansion2.core.config.MachineTime
 import net.guizhanss.infinityexpansion2.core.menu.MenuLayout
 import net.guizhanss.infinityexpansion2.implementation.IEItems
 import net.guizhanss.infinityexpansion2.utils.items.GuiItems
+import net.guizhanss.infinityexpansion2.utils.SpeedHook
 import org.bukkit.block.Block
 import org.bukkit.inventory.ItemStack
 
@@ -58,6 +59,38 @@ abstract class AbstractTickingMachine(
      */
     protected val timeId: String get() = timeItem.id.removePrefix(IEItems.prefix)
 
+    /**
+     * Whether the speed of machine-speed.yml of the Slimefun fork changes the speed of this machine.
+     */
+    open val supportsSpeed: Boolean get() = false
+
+    /**
+     * True: the speed shortens the time between two process calls (one output per call).
+     * False: the speed shortens the interval between outputs, see [speedOperations].
+     */
+    protected open val speedByRate: Boolean get() = true
+
+    /**
+     * The id used for machine-speed.yml (compressed machines use the id of the original machine).
+     */
+    protected val speedId: String get() = timeItem.id
+
+    /**
+     * Apply the speed to an amount of operations, at least 1 (unchanged if the machine does not support the speed).
+     */
+    protected fun speedOperations(base: Int): Int =
+        if (supportsSpeed) SpeedHook.ticks(speedId, base) else base
+
+    private val processPeriod: Int
+        get() = if (supportsSpeed && speedByRate) SpeedHook.ticks(speedId, getCustomTickRate()) else getCustomTickRate()
+
+    /**
+     * The energy of one process call with the speed: faster machines take more energy per call,
+     * so the energy of one output stays the same.
+     */
+    private fun speedEnergy(energy: Int): Int =
+        if (supportsSpeed) SpeedHook.scaleEnergy(speedId, energy, 0) else energy
+
     override fun getCustomTickRate(): Int =
         (timeSource as? AbstractTickingMachine)?.getCustomTickRate() ?: tickRateSetting.value
 
@@ -78,17 +111,19 @@ abstract class AbstractTickingMachine(
     override fun getOutputSlots() = layout.outputSlots
 
     override fun getCapacity() =
-        (getEnergyConsumptionPerTick().toLong() * 2).coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+        (maxOf(getEnergyConsumptionPerTick(), speedEnergy(getEnergyConsumptionPerTick())).toLong() * 2)
+            .coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
 
     override fun getEnergyComponentType() = EnergyNetComponentType.CONSUMER
 
     override fun tick(b: Block, menu: BlockMenu) {
-        if (getCharge(menu.location) < getEnergyConsumptionPerTick()) {
+        val energy = speedEnergy(getEnergyConsumptionPerTick())
+        if (getCharge(menu.location) < energy) {
             menu.setStatus {
-                GuiItems.noPower(getEnergyConsumptionPerTick(), getCharge(menu.location), capacity)
+                GuiItems.noPower(energy, getCharge(menu.location), capacity)
             }
-        } else if (tickCount % getCustomTickRate() == 0 && process(b, menu)) {
-            removeCharge(menu.location, getEnergyConsumptionPerTick())
+        } else if (tickCount % processPeriod == 0 && process(b, menu)) {
+            removeCharge(menu.location, energy)
         }
     }
 
@@ -101,7 +136,7 @@ abstract class AbstractTickingMachine(
      * The process should return false after calling this, so the full energy is not consumed again.
      */
     protected fun consumePartialEnergy(menu: BlockMenu, units: Long) {
-        val energy = getEnergyConsumptionPerTick().toLong() / multiplier * units
+        val energy = speedEnergy(getEnergyConsumptionPerTick()).toLong() / multiplier * units
         removeCharge(menu.location, energy.coerceIn(0, Int.MAX_VALUE.toLong()).toInt())
     }
 

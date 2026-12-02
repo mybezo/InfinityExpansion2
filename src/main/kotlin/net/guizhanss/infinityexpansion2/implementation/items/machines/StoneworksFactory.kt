@@ -58,7 +58,7 @@ class StoneworksFactory(
         }
 
         // produces once every cycle (machine-time in config.yml, default 4 operations: generate + 3 processes)
-        val cycle = outputOperations
+        val cycle = speedOperations(outputOperations)
         val step = tickCount / getCustomTickRate() % cycle
         if (step != cycle - 1) {
             menu.setStatus { GuiItems.PRODUCING }
@@ -72,6 +72,11 @@ class StoneworksFactory(
         menu.setStatus { GuiItems.PRODUCING }
         return true
     }
+
+    override val supportsSpeed: Boolean get() = true
+
+    // the speed shortens the interval between outputs, not the time between process calls
+    override val speedByRate: Boolean get() = false
 
     /**
      * The amount of operations between outputs, from machine-time in config.yml.

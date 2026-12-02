@@ -36,6 +36,8 @@ class PlusMachine(
         machineType.products().map { it.clone().apply { amount = outputAmount } }
     }
 
+    override val supportsSpeed: Boolean get() = true
+
     override fun process(b: Block, menu: BlockMenu): Boolean {
         val output = products.random()
         if (menu.pushAvailable(output, output.amount.toLong() * multiplier, outputSlots) == 0L) {

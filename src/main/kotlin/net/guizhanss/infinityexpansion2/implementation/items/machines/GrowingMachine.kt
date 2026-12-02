@@ -40,6 +40,11 @@ open class GrowingMachine(
     private val outputInterval: Int
         get() = ((timeSource as? GrowingMachine)?.outputIntervalSetting ?: outputIntervalSetting).value
 
+    override val supportsSpeed: Boolean get() = true
+
+    // the speed shortens the interval between outputs, not the time between process calls
+    override val speedByRate: Boolean get() = false
+
     private val _recipes: MutableRecipes = mutableMapOf()
 
     val recipes: Recipes get() = _recipes
@@ -92,7 +97,7 @@ open class GrowingMachine(
     }
 
     private fun shouldProduce() =
-        tickCount % (getCustomTickRate() * outputInterval) == 0
+        tickCount % (getCustomTickRate() * speedOperations(outputInterval)) == 0
 
     override fun getDefaultDisplayRecipes() = _recipes.flatMap { it.toPair().toDisplayRecipe() }
 
