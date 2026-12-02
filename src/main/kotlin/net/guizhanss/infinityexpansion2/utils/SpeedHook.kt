@@ -59,7 +59,7 @@ object SpeedHook {
     private fun disable(t: Throwable) {
         unavailable = true
         service = null
-        InfinityExpansion2.log(Level.WARNING, "The machine speed service failed, disabling it: {0}", t.toString())
+        InfinityExpansion2.log(Level.WARNING, t, "The machine speed service failed, disabling it")
     }
 
     /** Registers a machine so that it appears in machine-speed.yml. */
