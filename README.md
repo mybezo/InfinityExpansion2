@@ -24,7 +24,7 @@ Preview builds: [Click here to download](https://resources.guizhanss.com/plugin/
 - Java 17 or higher
 - Minecraft 1.20 or higher
 - Paper or its forks
-- Slimefun [official](https://github.com/Slimefun/Slimefun4) / [Gugu fork](https://github.com/SlimefunGuguProject/Slimefun4)
+- Slimefun: the [mybezo Slimefun edition](https://github.com/mybezo/Slimefun4-Gugu) ([latest build](https://github.com/mybezo/Slimefun4-Gugu/releases/tag/exp), needed for the machine speed) or the [official](https://github.com/Slimefun/Slimefun4) version
 - (Optional) SlimefunTranslation
 - (Optional) SlimeHUD
 
@@ -33,6 +33,16 @@ Preview builds: [Click here to download](https://resources.guizhanss.com/plugin/
 > Since Slimefun was announced to be discontinued, numerous forks have emerged. They may be based on different upstream branches (such as the official `master` branch, the official `experimental` branch, or the Gugu fork), target different Minecraft versions, and include significant breaking changes.
 > 
 > Supporting every fork is not realistic. Please consult the owner of the fork you are using regarding its compatibility with and support for addons.
+
+## Machine speed
+
+The speed of the machines is set by the [mybezo Slimefun edition](https://github.com/mybezo/Slimefun4-Gugu): edit `plugins/Slimefun/machine-speed.yml` or use
+`/sf tick speed <machine id> <multiplier>` (`1` = default, `2` = twice as fast). It applies to the quarries, the Stoneworks
+Factories, the growing machines (Virtual Farm, Tree Grower, Flower Grower), the Geo Quarry, the hopper machines (Extreme
+Freezer, Ingot Former, Uranium Extractors, Cobble Press, Decompressor, Dust Extractor, ...), the material generators,
+the Plus machines, the Void Harvester, the Singularity Constructor and the Mob Simulation Chamber. The energy per tick follows
+the speed, so the energy per product stays the same, and compressed machines use the speed of their original machine.
+`machine-time` stays the base time of the quarries and the Stoneworks Factories. The items are never changed.
 
 ## Configuration
 
