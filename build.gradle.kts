@@ -70,6 +70,11 @@ tasks.shadowJar {
     archiveBaseName = "SF_InfinityExpansion2"
 }
 
+// the plain jar gets the same name, so the shaded jar replaces it as before
+tasks.jar {
+    archiveBaseName = "SF_InfinityExpansion2"
+}
+
 bukkit {
     main = "$mainPackage.InfinityExpansion2"
     apiVersion = "1.20"
