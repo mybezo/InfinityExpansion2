@@ -67,6 +67,7 @@ tasks.shadowJar {
     doRelocate("com.jeff_media.morepersistentdatatypes")
     minimize()
     archiveClassifier = ""
+    archiveBaseName = "SF_InfinityExpansion2"
 }
 
 bukkit {

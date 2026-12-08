@@ -35,7 +35,7 @@ jobs:
         id: version
         run: |
           # Find the built jar
-          JAR_PATH=$(ls build/libs/InfinityExpansion2-*.jar | head -n 1)
+          JAR_PATH=$(ls build/libs/SF_InfinityExpansion2-*.jar | head -n 1)
           FILENAME=$(basename "$JAR_PATH")
 
           # Extract version from filename
@@ -58,5 +58,5 @@ jobs:
           version: ${{ steps.version.outputs.version }}
           name: v${{ steps.version.outputs.version }}
           changelog: Automated build from GitHub Actions
-          files: build/libs/InfinityExpansion2-*.jar
+          files: build/libs/SF_InfinityExpansion2-*.jar
           auto-detect-platform: false

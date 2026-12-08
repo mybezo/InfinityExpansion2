@@ -41,7 +41,7 @@ jobs:
       - name: Get build info
         id: info
         run: |
-          JAR_PATH=$(ls build/libs/InfinityExpansion2-*.jar | head -n 1)
+          JAR_PATH=$(ls build/libs/SF_InfinityExpansion2-*.jar | head -n 1)
           FILENAME=$(basename "$JAR_PATH")
           VERSION=${FILENAME#InfinityExpansion2-}
           VERSION=${VERSION%.jar}

@@ -28,7 +28,7 @@ jobs:
         run: ./gradlew clean shadowJar
 
       - name: Rename jar file
-        run: mv build/libs/InfinityExpansion2-*.jar build/libs/InfinityExpansion2.jar
+        run: mv build/libs/SF_InfinityExpansion2-*.jar build/libs/InfinityExpansion2.jar
 
       - name: Upload to Blob Builds
         uses: WalshyDev/blob-builds/gh-action@main
